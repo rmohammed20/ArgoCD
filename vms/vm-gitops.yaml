@@ -10,6 +10,6 @@ metadata:
     managed-by: argocd
 spec:
   className: best-effort-small          # VM class bound to the namespace (Lab 8)
-  imageName: vmi-2ace687c7dd598b94      # ubuntu24-mysql from Provider_CL (Lab 7) – check with: kubectl get vmi
+  imageName:   vmi-ee38fc1c987ef2b05    # ubuntu24-mysql from Provider_CL (Lab 7) – check with: kubectl get vmi
   storageClass: wld-storage-policy
   powerState: PoweredOn
