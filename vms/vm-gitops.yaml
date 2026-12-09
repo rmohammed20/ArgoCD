@@ -1,13 +1,15 @@
-# VM that Argo CD creates from Git (Use Case 3, Way 3). Commit this file to the Git repository under vms/.
-# Same spec as vm-demo.yaml; only the name differs so the three demo VMs do not clash.
-#   kubectl apply --dry-run=server -f vm-gitops.yaml      # validate once with kubectl before committing
+# Sample VM for the VKS live demo: created by Argo CD from Git (Use Case 3, way 3).
+# No namespace here on purpose: Argo CD puts it in the application's destination namespace (acme-prod-xxxx),
+# so this file does not change when the lab is rebuilt.
 apiVersion: vmoperator.vmware.com/v1alpha3
 kind: VirtualMachine
 metadata:
   name: vm-gitops
-  namespace: acme-prod-nkmbv
+  labels:
+    app: vm-gitops
+    managed-by: argocd
 spec:
-  className: best-effort-small
-  imageName: vmi-2ace687c7dd598b94      # ubuntu24-mysql from Provider_CL (Lab 12)
+  className: best-effort-small          # VM class bound to the namespace (Lab 8)
+  imageName: vmi-2ace687c7dd598b94      # ubuntu24-mysql from Provider_CL (Lab 7) – check with: kubectl get vmi
   storageClass: wld-storage-policy
   powerState: PoweredOn
