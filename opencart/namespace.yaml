@@ -1,0 +1,7 @@
+# Replaces the OpenShift Project and its anyuid SCC: Pod Security Admission label on the namespace (Lab 16, step 4).
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: opencart
+  labels:
+    pod-security.kubernetes.io/enforce: privileged
