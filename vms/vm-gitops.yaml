@@ -4,7 +4,7 @@
 apiVersion: vmoperator.vmware.com/v1alpha3
 kind: VirtualMachine
 metadata:
-  name: vm-gitops
+  name: vm-gitops02
   labels:
     app: vm-gitops
     managed-by: argocd
